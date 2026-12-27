@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlante Vivo — Archivio e divulgazione geografica</title>
+  <style>
+    :root {
+      --carta: #f4f0e6;
+      --foglio: #fbf9f4;
+      --inchiostro: #1e2321;
+      --inchiostro-soft: #535c58;
+      --riga: #d4cdc0;
+      --riga-forte: #9e9585;
+      --mare: #234754;
+      --mare-scuro: #17313a;
+      --terra: #8c4a27;
+      --testo-size: 1.02rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--carta);
+      color: var(--inchiostro);
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: var(--testo-size);
+      line-height: 1.72;
+    }
+
+    .pagina {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.testata {
+      background: var(--foglio);
+      border: 1px solid var(--riga);
+      border-top: 4px solid var(--mare);
+      padding: 22px 26px 18px;
+    }
+
+    .testata-alto {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--riga);
+      padding-bottom: 14px;
+    }
+
+    .marchio {
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+      color: var(--mare-scuro);
+      text-decoration: none;
+      font-weight: normal;
+    }
+
+    .sottotitolo-testata {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--inchiostro-soft);
+    }
+
+    nav.indice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .voci {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .voci a {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      color: var(--inchiostro);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .voci a:hover {
+      background: var(--carta);
+      border-color: var(--riga-forte);
+      color: var(--mare-scuro);
+    }
+
+    .voci a.attiva {
+      background: var(--carta);
+      border-color: var(--mare);
+      color: var(--mare-scuro);
+    }
+
+    .controlli-lettura {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      color: var(--inchiostro-soft);
+    }
+
+    .btn-mini {
+      background: var(--foglio);
+      color: var(--inchiostro);
+      border: 1px solid var(--riga-forte);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover { background: var(--carta); }
+    .btn-mini[aria-pressed="true"] {
+      background: var(--mare);
+      border-color: var(--mare);
+      color: #fff;
+    }
+
+    .corpo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .colonna-principale {
+      background: var(--foglio);
+      border: 1px solid var(--riga);
+      padding: 32px 34px;
+    }
+
+    .apertura {
+      border-bottom: 1px solid var(--riga);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .apertura h1 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      font-weight: normal;
+      line-height: 1.28;
+      color: var(--inchiostro);
+    }
+
+    .apertura p {
+      margin: 0 0 18px;
+      color: var(--inchiostro-soft);
+    }
+
+    .azioni {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      border: 1px solid var(--mare);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.08s ease;
+    }
+
+    .btn-principale {
+      background: var(--mare);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--mare-scuro);
+    }
+
+    .btn-principale:hover { background: var(--mare-scuro); }
+    .btn-principale:active { transform: translateY(2px); box-shadow: none; }
+
+    .btn-secondario {
+      background: var(--foglio);
+      color: var(--inchiostro);
+      border-color: var(--riga-forte);
+      box-shadow: 0 2px 0 var(--riga);
+    }
+
+    .btn-secondario:hover {
+      background: var(--carta);
+      border-color: var(--mare);
+      color: var(--mare-scuro);
+    }
+
+    .btn-secondario:active { transform: translateY(2px); box-shadow: none; }
+
+    .intestazione-sezione {
+      border-bottom: 1px solid var(--riga-forte);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .intestazione-sezione h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: normal;
+      color: var(--mare-scuro);
+    }
+
+    .avviso-vuoto {
+      background: var(--carta);
+      border: 1px solid var(--riga);
+      border-left: 4px solid var(--mare);
+      padding: 18px 20px;
+      color: var(--inchiostro-soft);
+      font-size: 0.96rem;
+    }
+
+    .avviso-vuoto p { margin: 0; }
+
+    .catalogo {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .voce-catalogo {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--riga);
+    }
+
+    .voce-catalogo:last-child { border-bottom: none; }
+
+    .voce-meta {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 3px;
+    }
+
+    .voce-titolo {
+      margin: 0 0 5px;
+      font-size: 1.12rem;
+      font-weight: normal;
+    }
+
+    .voce-sintesi {
+      margin: 0;
+      color: var(--inchiostro-soft);
+      font-size: 0.96rem;
+    }
+
+    aside.margine {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .riquadro {
+      background: var(--foglio);
+      border: 1px solid var(--riga);
+      padding: 18px 18px 16px;
+    }
+
+    .riquadro h3 {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--riga);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--mare-scuro);
+    }
+
+    .riquadro p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--inchiostro-soft);
+    }
+
+    footer.piede {
+      margin-top: 24px;
+      padding: 16px 22px;
+      background: var(--foglio);
+      border: 1px solid var(--riga);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      color: var(--inchiostro-soft);
+    }
+
+    @media (max-width: 820px) {
+      .corpo { grid-template-columns: 1fr; }
+      .colonna-principale { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header class="testata">
+      <div class="testata-alto">
+        <a class="marchio" href="#/">Atlante Vivo</a>
+        <span class="sottotitolo-testata">Archivio &middot; Cartografia &middot; Studi territoriali</span>
+      </div>
+      <nav class="indice" aria-label="Navigazione principale">
+        <div class="voci">
+          <a data-rotta="/" href="#/">Home</a>
+          <a data-rotta="/discipline" href="#/discipline">Discipline</a>
+          <a data-rotta="/discussioni" href="#/discussioni">Discussioni</a>
+          <a data-rotta="/metodo" href="#/metodo">Metodo</a>
+        </div>
+        <div class="controlli-lettura" aria-label="Dimensione carattere">
+          <span>Testo:</span>
+          <button class="btn-mini" type="button" data-size="0.96rem" aria-pressed="false">A-</button>
+          <button class="btn-mini" type="button" data-size="1.02rem" aria-pressed="true">A</button>
+          <button class="btn-mini" type="button" data-size="1.14rem" aria-pressed="false">A+</button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="corpo">
+      <main class="colonna-principale" id="vista" aria-live="polite"></main>
+
+      <aside class="margine">
+        <div class="riquadro">
+          <h3>Stato dell'archivio</h3>
+          <p>Edizione iniziale su file singolo. Le sezioni sono attive e pronte ad accogliere i primi testi.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="piede">
+      <span>Atlante Vivo</span>
+      <span>Progetto indipendente &middot; Hosting statico</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const vista = document.getElementById('vista');
+      const linkNav = document.querySelectorAll('[data-rotta]');
+
+      const pagine = {
+        '/': {
+          titolo: 'Atlante Vivo — Archivio e divulgazione geografica',
+          html: `
+            <div class="apertura">
+              <h1>Geografia, forme del territorio e storia delle carte</h1>
+              <p>
+                Raccolta di saggi brevi, schede critiche e appunti di metodo. Un impianto pensato per la lettura
+                distesa e per il confronto documentato, senza pubblicità né sovrastrutture.
+              </p>
+              <div class="azioni">
+                <a class="btn btn-principale" href="#/discipline">Esplora le discipline</a>
+                <a class="btn btn-secondario" href="#/discussioni">Vai alle discussioni</a>
+              </div>
+            </div>
+            <section>
+              <div class="intestazione-sezione">
+                <h2>Catalogo degli approfondimenti</h2>
+              </div>
+              <div class="avviso-vuoto">
+                <p>
+                  L'archivio è in fase di avvio: non sono ancora stati pubblicati articoli.
+                  I contributi compariranno in questa sezione man mano che verranno redatti.
+                </p>
+              </div>
+            </section>
+          `
+        },
+        '/discipline': {
+          titolo: 'Discipline — Atlante Vivo',
+          html: `
+            <div class="apertura">
+              <h1>Discipline</h1>
+              <p>Gli ambiti principali di studio attorno ai quali si organizza Atlante Vivo.</p>
+            </div>
+            <ul class="catalogo">
+              <li class="voce-catalogo">
+                <div class="voce-meta">Litosfera, idrosfera, atmosfera</div>
+                <h2 class="voce-titolo">Geografia fisica e geomorfologia</h2>
+                <p class="voce-sintesi">Processi endogeni ed esogeni, bacini, regimi climatici e dinamica costiera.</p>
+              </li>
+              <li class="voce-catalogo">
+                <div class="voce-meta">Spazio vissuto e reti</div>
+                <h2 class="voce-titolo">Geografia umana, urbana e regionale</h2>
+                <p class="voce-sintesi">Armature urbane, demografia, mobilità, paesaggi agrari e trasformazioni produttive.</p>
+              </li>
+              <li class="voce-catalogo">
+                <div class="voce-meta">Rappresentazione e fonti</div>
+                <h2 class="voce-titolo">Storia della cartografia e toponomastica</h2>
+                <p class="voce-sintesi">Atlanti antichi, catasti, scale, nomenclatura e critica delle fonti iconografiche.</p>
+              </li>
+              <li class="voce-catalogo">
+                <div class="voce-meta">Giurisdizione e storia</div>
+                <h2 class="voce-titolo">Confini e geografia politica</h2>
+                <p class="voce-sintesi">Evoluzione delle frontiere, enclave, trattati territoriali e assetti regionali.</p>
+              </li>
+            </ul>
+          `
+        },
+        '/discussioni': {
+          titolo: 'Discussioni — Atlante Vivo',
+          html: `
+            <div class="apertura">
+              <h1>Discussioni e rettifiche</h1>
+              <p>Lo spazio dedicato al confronto, alle segnalazioni bibliografiche e alle proposte di approfondimento.</p>
+            </div>
+            <p>
+              Le osservazioni bibliografiche, le segnalazioni di errore e le proposte di tema non risiedono
+              dentro l'HTML statico: verranno collegate alle <strong>GitHub Discussions</strong> del repository,
+              così ogni intervento resta tracciato e moderabile.
+            </p>
+            <div class="avviso-vuoto">
+              <p>Il collegamento alle discussioni non è ancora stato attivato. Quando attiverai GitHub Discussions sul repository, inseriremo qui il link diretto.</p>
+            </div>
+          `
+        },
+        '/metodo': {
+          titolo: 'Metodo — Atlante Vivo',
+          html: `
+            <div class="apertura">
+              <h1>Metodo</h1>
+              <p>I criteri con cui vengono preparate e riviste le schede di Atlante Vivo.</p>
+            </div>
+            <p>
+              Ogni scheda separa i dati verificabili dalle interpretazioni, esplicita la scala di osservazione
+              e privilegia la chiarezza terminologica rispetto all'effetto divulgativo rapido.
+            </p>
+            <ul class="catalogo">
+              <li class="voce-catalogo">
+                <h2 class="voce-titolo">Fonti e riferimenti</h2>
+                <p class="voce-sintesi">Ogni affermazione rilevante si appoggia a cartografia verificabile, dati ufficiali o letteratura di riferimento.</p>
+              </li>
+              <li class="voce-catalogo">
+                <h2 class="voce-titolo">Scala di analisi</h2>
+                <p class="voce-sintesi">Viene sempre chiarito se il fenomeno riguarda una scala locale, regionale, nazionale o globale.</p>
+              </li>
+              <li class="voce-catalogo">
+                <h2 class="voce-titolo">Aggiornamento e rettifiche</h2>
+                <p class="voce-sintesi">Gli errori segnalati e verificati vengono corretti nel testo mantenendo traccia delle modifiche.</p>
+              </li>
+            </ul>
+          `
+        }
+      };
+
+      function rottaCorrente() {
+        const hash = window.location.hash.replace(/^#/, '') || '/';
+        return pagine[hash] ? hash : '/';
+      }
+
+      function render() {
+        const rotta = rottaCorrente();
+        const dati = pagine[rotta];
+        vista.innerHTML = dati.html;
+        document.title = dati.titolo;
+        linkNav.forEach((a) => {
+          a.classList.toggle('attiva', a.dataset.rotta === rotta);
+        });
+      }
+
+      window.addEventListener('hashchange', render);
+      render();
+
+      const bottoniSize = document.querySelectorAll('[data-size]');
+      bottoniSize.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.documentElement.style.setProperty('--testo-size', btn.dataset.size);
+          bottoniSize.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
