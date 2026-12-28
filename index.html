@@ -262,10 +262,70 @@
       font-weight: normal;
     }
 
+    .voce-titolo a {
+      color: var(--mare-scuro);
+      text-decoration: none;
+      border-bottom: 1px solid var(--riga-forte);
+    }
+
+    .voce-titolo a:hover {
+      border-bottom-color: var(--mare);
+    }
+
     .voce-sintesi {
       margin: 0;
       color: var(--inchiostro-soft);
       font-size: 0.96rem;
+    }
+
+    .articolo-testo p {
+      margin: 0 0 18px;
+    }
+
+    figure.figura-articolo {
+      margin: 24px 0;
+      padding: 12px;
+      background: var(--carta);
+      border: 1px solid var(--riga);
+    }
+
+    figure.figura-articolo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--riga);
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      color: var(--inchiostro-soft);
+      line-height: 1.5;
+    }
+
+    .nota-diritti {
+      margin-top: 26px;
+      padding: 14px 16px;
+      background: var(--carta);
+      border-left: 3px solid var(--riga-forte);
+      font-size: 0.9rem;
+      color: var(--inchiostro-soft);
+    }
+
+    .torna-indietro {
+      margin-bottom: 18px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .torna-indietro a {
+      color: var(--mare);
+      text-decoration: none;
+    }
+
+    .torna-indietro a:hover {
+      text-decoration: underline;
     }
 
     aside.margine {
@@ -329,6 +389,7 @@
           <a data-rotta="/" href="#/">Home</a>
           <a data-rotta="/discipline" href="#/discipline">Discipline</a>
           <a data-rotta="/discussioni" href="#/discussioni">Discussioni</a>
+          <a data-rotta="/articoli" href="#/articoli">Articoli</a>
           <a data-rotta="/metodo" href="#/metodo">Metodo</a>
         </div>
         <div class="controlli-lettura" aria-label="Dimensione carattere">
@@ -346,7 +407,7 @@
       <aside class="margine">
         <div class="riquadro">
           <h3>Stato dell'archivio</h3>
-          <p>Edizione iniziale su file singolo. Le sezioni sono attive e pronte ad accogliere i primi testi.</p>
+          <p>1 articolo pubblicato. Le sezioni sono attive e collegate alla navigazione interna.</p>
         </div>
       </aside>
     </div>
@@ -362,6 +423,16 @@
       const vista = document.getElementById('vista');
       const linkNav = document.querySelectorAll('[data-rotta]');
 
+      const schedaArticolo = `
+        <li class="voce-catalogo">
+          <div class="voce-meta">Geografia fisica &middot; Pianura Padana orientale</div>
+          <h3 class="voce-titolo">
+            <a href="#/articoli/soglia-anfibia-adriatico">La soglia anfibia dell’Adriatico: dinamiche, artificio e vulnerabilità nella Pianura Padana orientale</a>
+          </h3>
+          <p class="voce-sintesi">Sedimentazione, bonifiche, subsidenza e risalita del cuneo salino in uno spazio idraulico in negoziazione continua.</p>
+        </li>
+      `;
+
       const pagine = {
         '/': {
           titolo: 'Atlante Vivo — Archivio e divulgazione geografica',
@@ -373,20 +444,17 @@
                 distesa e per il confronto documentato, senza pubblicità né sovrastrutture.
               </p>
               <div class="azioni">
-                <a class="btn btn-principale" href="#/discipline">Esplora le discipline</a>
-                <a class="btn btn-secondario" href="#/discussioni">Vai alle discussioni</a>
+                <a class="btn btn-principale" href="#/articoli/soglia-anfibia-adriatico">Leggi l’ultimo articolo</a>
+                <a class="btn btn-secondario" href="#/articoli">Vai all’archivio articoli</a>
               </div>
             </div>
             <section>
               <div class="intestazione-sezione">
                 <h2>Catalogo degli approfondimenti</h2>
               </div>
-              <div class="avviso-vuoto">
-                <p>
-                  L'archivio è in fase di avvio: non sono ancora stati pubblicati articoli.
-                  I contributi compariranno in questa sezione man mano che verranno redatti.
-                </p>
-              </div>
+              <ul class="catalogo">
+                ${schedaArticolo}
+              </ul>
             </section>
           `
         },
@@ -438,6 +506,48 @@
             </div>
           `
         },
+        '/articoli': {
+          titolo: 'Articoli — Atlante Vivo',
+          html: `
+            <div class="apertura">
+              <h1>Articoli</h1>
+              <p>Archivio cronologico degli studi, delle schede e degli approfondimenti pubblicati su Atlante Vivo.</p>
+            </div>
+            <ul class="catalogo">
+              ${schedaArticolo}
+            </ul>
+          `
+        },
+        '/articoli/soglia-anfibia-adriatico': {
+          titolo: 'La soglia anfibia dell’Adriatico — Atlante Vivo',
+          html: `
+            <div class="torna-indietro">
+              <a href="#/articoli">&larr; Torna agli articoli</a>
+            </div>
+            <div class="apertura">
+              <div class="voce-meta">Geografia fisica &middot; Pianura Padana orientale</div>
+              <h1>La soglia anfibia dell’Adriatico: dinamiche, artificio e vulnerabilità nella Pianura Padana orientale</h1>
+              <p>Accumulo, regimazione idraulica, subsidenza e risalita del cuneo salino tra Polesine, valli ferraresi e arco adriatico.</p>
+            </div>
+            <article class="articolo-testo">
+              <p>
+                Nella geografia della penisola italiana, la Pianura Padana orientale non costituisce il mero termine lineare del bacino padano, bensì una soglia dinamica e problematica: uno spazio anfibio in cui il rilievo si annulla, la pendenza scivola sotto lo zero geometrico e l’idrografia assume il primato assoluto sulla morfologia. Dal Polesine meridionale alle valli ferraresi, fino all’arco litoraneo veneto e romagnolo, il territorio non si definisce per stabilità geomorfologica, ma per accumulo e sottrazione: sedimentazione alluvionale, subsidenza naturale e antropica, ingressione marina. In questo quadrante il paesaggio non è un dato naturale, ma un manufatto idraulico integrale. La territorializzazione storica si è compiuta attraverso una progressiva sostituzione del reticolo spontaneo con un’architettura di regimazione che va dalle grandi deviazioni seicentesche — su tutte il Taglio di Porto Viro — alle bonifiche meccaniche ottocentesche e novecentesche. I dossi fluviali superstiti, gli antichi tracciati pensili e le arginature costituiscono la vera trama insediativa in un piano dove le quote scendono frequentemente sotto il livello medio del mare; qui l’idrovora non è un accessorio tecnico, ma il presupposto operativo dell’abitare e del produrre.
+              </p>
+              <figure class="figura-articolo">
+                <img src="img/idrovora-polesana.jpg" alt="Impianto idrovoro di bonifica polesana con condotte di mandata sull'argine">
+                <figcaption>
+                  Impianto idrovoro di bonifica polesana (carica il file immagine in <code>img/idrovora-polesana.jpg</code> nel repository per mostrarlo online).
+                </figcaption>
+              </figure>
+              <p>
+                La radicale sottomissione delle acque ha prodotto uno dei distretti agroindustriali più efficienti d’Europa, strettamente connesso ai corridoi logistici e manifatturieri dell’asse adriatico, ma al prezzo di una fragilità strutturale che il mutamento climatico rende esplicita. La subsidenza — già accelerata nel secondo dopoguerra dall’estrazione di metano e dal prelievo dalle falde — continua a erodere il margine altimetrico dei suoli torbosi soggetti a compattazione e ossidazione. A questa compressione verticale si somma la risalita del cuneo salino: nelle fasi di magra del Po e dei corsi minori, l’acqua marina penetra in profondità lungo gli alvei, compromettendo l’irrigazione, i suoli e le captazioni idriche. Governare questo spazio impone di abbandonare l’idea di un confine fisso tra terra e acqua e di trattare il delta, le valli e le lagune come sistemi in negoziazione continua, dove la difesa passiva tramite argini non basta più senza pianificazione di bacino, laminazione e gestione rigorosa del limite idrografico.
+              </p>
+              <div class="nota-diritti">
+                <em>Nota sulla documentazione iconografica:</em> per pubblicazioni a stampa o riviste scientifiche resta necessario acquisire direttamente i diritti e i file ad alta risoluzione presso l’archivio o l’ente titolare della fotografia, verificando credito e licenza d’uso.
+              </div>
+            </article>
+          `
+        },
         '/metodo': {
           titolo: 'Metodo — Atlante Vivo',
           html: `
@@ -478,7 +588,8 @@
         vista.innerHTML = dati.html;
         document.title = dati.titolo;
         linkNav.forEach((a) => {
-          a.classList.toggle('attiva', a.dataset.rotta === rotta);
+          const attivo = a.dataset.rotta === rotta || (a.dataset.rotta === '/articoli' && rotta.startsWith('/articoli/'));
+          a.classList.toggle('attiva', attivo);
         });
       }
 
