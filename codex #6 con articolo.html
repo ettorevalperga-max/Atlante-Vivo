@@ -166,6 +166,13 @@
       color: var(--inchiostro-soft);
     }
 
+    .autore-articolo {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.86rem;
+      color: var(--inchiostro-soft);
+      margin-top: 10px;
+    }
+
     .azioni {
       display: flex;
       flex-wrap: wrap;
@@ -407,7 +414,7 @@
       <aside class="margine">
         <div class="riquadro">
           <h3>Stato dell'archivio</h3>
-          <p>1 articolo pubblicato. Le sezioni sono attive e collegate alla navigazione interna.</p>
+          <p>2 articoli pubblicati. Le sezioni sono attive e collegate alla navigazione interna.</p>
         </div>
       </aside>
     </div>
@@ -423,9 +430,19 @@
       const vista = document.getElementById('vista');
       const linkNav = document.querySelectorAll('[data-rotta]');
 
-      const schedaArticolo = `
+      const schedaStretto = `
         <li class="voce-catalogo">
-          <div class="voce-meta">Geografia fisica &middot; Pianura Padana orientale</div>
+          <div class="voce-meta">Geologia &middot; Sismotettonica &middot; Paolo Mossocotto</div>
+          <h3 class="voce-titolo">
+            <a href="#/articoli/faglie-in-tensione-stretto-messina">Faglie in tensione: la sismotettonica dello Stretto di Messina tra Sicilia e Calabria</a>
+          </h3>
+          <p class="voce-sintesi">Estensione crostale, subduzione ionica e governo del territorio in uno dei nodi geodinamici più instabili del Mediterraneo centrale.</p>
+        </li>
+      `;
+
+      const schedaAdriatico = `
+        <li class="voce-catalogo">
+          <div class="voce-meta">Geografia fisica &middot; Pianura Padana orientale &middot; Franco Nardelli</div>
           <h3 class="voce-titolo">
             <a href="#/articoli/soglia-anfibia-adriatico">La soglia anfibia dell’Adriatico: dinamiche, artificio e vulnerabilità nella Pianura Padana orientale</a>
           </h3>
@@ -444,7 +461,7 @@
                 distesa e per il confronto documentato, senza pubblicità né sovrastrutture.
               </p>
               <div class="azioni">
-                <a class="btn btn-principale" href="#/articoli/soglia-anfibia-adriatico">Leggi l’ultimo articolo</a>
+                <a class="btn btn-principale" href="#/articoli/faglie-in-tensione-stretto-messina">Leggi l’ultimo articolo</a>
                 <a class="btn btn-secondario" href="#/articoli">Vai all’archivio articoli</a>
               </div>
             </div>
@@ -453,7 +470,8 @@
                 <h2>Catalogo degli approfondimenti</h2>
               </div>
               <ul class="catalogo">
-                ${schedaArticolo}
+                ${schedaStretto}
+                ${schedaAdriatico}
               </ul>
             </section>
           `
@@ -514,8 +532,37 @@
               <p>Archivio cronologico degli studi, delle schede e degli approfondimenti pubblicati su Atlante Vivo.</p>
             </div>
             <ul class="catalogo">
-              ${schedaArticolo}
+              ${schedaStretto}
+              ${schedaAdriatico}
             </ul>
+          `
+        },
+        '/articoli/faglie-in-tensione-stretto-messina': {
+          titolo: 'Faglie in tensione: la sismotettonica dello Stretto di Messina — Atlante Vivo',
+          html: `
+            <div class="torna-indietro">
+              <a href="#/articoli">&larr; Torna agli articoli</a>
+            </div>
+            <div class="apertura">
+              <div class="voce-meta">Geologia &middot; Sismotettonica</div>
+              <h1>Faglie in tensione: la sismotettonica dello Stretto di Messina tra Sicilia e Calabria</h1>
+              <p>Estensione crostale, subduzione ionica e governo del territorio in uno dei nodi geodinamici più instabili del Mediterraneo centrale.</p>
+              <div class="autore-articolo">Di <strong>Paolo Mossocotto</strong></div>
+            </div>
+            <article class="articolo-testo">
+              <p>
+                Lo Stretto di Messina appare, a una lettura cartografica superficiale, come un corridoio marittimo di poche miglia che separa due sponde simmetriche; in realtà rappresenta uno dei nodi geodinamici più complessi e instabili dell’intero Mediterraneo centrale. Qui si salda la transizione tra l’arco calabro, la catena appenninica e il sistema siculo-maghrebide, in un contesto in cui la convergenza africana di lungo periodo si combina con processi di subduzione della placca ionica e con un’estensione crostale attiva che non concede tregua. Per chi studia geografia e scienze territoriali, il braccio d’acqua non è un semplice elemento di discontinuità fisica, bensì la manifestazione superficiale di un’architettura tettonica composita: non un’unica frattura lineare, ma un fascio di faglie normali, segmenti orientati NE–SW e NNE–SSW, scarpate sommerse e discontinuità profonde che accumulano deformazione elastica per secoli prima di liberarla in rotture ad alta energia.
+              </p>
+              <p>
+                La sismogenesi dello Stretto si articola su più livelli strutturali, come confermano le rilocalizzazioni sismologiche e le indagini geofisiche marine condotte dall’INGV e da enti partner su migliaia di eventi strumentali. Nella porzione superiore della crosta, indicativamente tra i 6 e i 20 chilometri di profondità, prevalgono i regimi estensionali che stirano e ribassano i blocchi, generando sequenze ravvicinate su segmenti minori e alimentando il potenziale per sismi distruttivi; più in basso, tra i 40 e gli 80 chilometri, l’attività risente delle interazioni con il margine della placca ionica in subduzione, dove si manifestano anche campi di sforzo compressivi. Le perturbazioni di stress lungo le discontinuità più profonde possono trasferire carico aggiuntivo sulle strutture fragili sovrastanti, rendendo fuorviante qualsiasi modello riduzionista che attribuisca la pericolosità dell’area a una singola faglia isolata.
+              </p>
+              <p>
+                A questo quadro già articolato si aggiunge la difficoltà oggettiva dell’osservazione diretta. Gran parte delle tracce tettoniche affiora sui fondali o lungo versanti ripidi continuamente rimodellati da correnti di marea, depositi torbiditici e frane sottomarine, sicché l’individuazione della sorgente esatta del 28 dicembre 1908 — un evento stimato intorno a magnitudo momento 7,1 con maremoto catastrofico e decine di migliaia di vittime tra Messina e Reggio Calabria — ha diviso per decenni la comunità scientifica. Le campagne di sismica marina ad alta risoluzione pubblicate nel 2021 su <em>Earth-Science Reviews</em> hanno riacceso il dibattito documentando una faglia estensionale attiva sui fondali dello Stretto capace di deformare i sedimenti superficiali, mentre studi successivi continuano a confrontare ipotesi che chiamano in causa sistemi calabri, strutture listriche sommerse o l’attivazione congiunta di più segmenti.
+              </p>
+              <p>
+                L’effetto territoriale di questa tettonica estensionale non si esaurisce nella scossa cosismica: si legge nel sollevamento differenziato dei terrazzi marini pleistocenici, nell’asimmetria delle linee di costa e nell’esposizione combinata a liquefazione, instabilità dei versanti e onde di tsunami. Le cronache sismiche mostrano cicli di ricarica lunghi e apparenti silenzi che non equivalgono a una riduzione del rischio, ma all’accumulo progressivo di tensione lungo piani di rottura già noti o parzialmente censiti. Tradurre la sismotettonica dello Stretto in governo del territorio significa dunque assumere la faglia non come un’anomalia episodica, ma come una costante strutturale della pianificazione: microzonazione rigorosa, adeguamento del patrimonio edilizio, ridondanza delle reti infrastrutturali e gestione del litorale commisurata a una soglia che resta, per definizione, mobile.
+              </p>
+            </article>
           `
         },
         '/articoli/soglia-anfibia-adriatico': {
@@ -528,6 +575,7 @@
               <div class="voce-meta">Geografia fisica &middot; Pianura Padana orientale</div>
               <h1>La soglia anfibia dell’Adriatico: dinamiche, artificio e vulnerabilità nella Pianura Padana orientale</h1>
               <p>Accumulo, regimazione idraulica, subsidenza e risalita del cuneo salino tra Polesine, valli ferraresi e arco adriatico.</p>
+              <div class="autore-articolo">Di <strong>Franco Nardelli</strong></div>
             </div>
             <article class="articolo-testo">
               <p>
